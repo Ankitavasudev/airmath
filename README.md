@@ -74,10 +74,13 @@ and measures accuracy, calibration and selective prediction:
 | shipped pipeline (P0) | 95.0% | 64.2% |
 | + deskew (P1) | 96.8% | 69.0% |
 
-The short version: deskewing is the only preprocessing stage that helps;
-stroke-thickness normalisation *hurts* a distance-based recogniser; and the model
-becomes confidently wrong long before it becomes wrong. Code, seeds, figures and
-the report live in
+The short version: deskewing is the only preprocessing stage that helps
+accuracy; stroke-thickness normalisation *hurts* a distance-based recogniser;
+stroke-width change is the largest single cause of the loss (17 points when
+removed); and confidence stops separating correct from wrong glyphs well before
+accuracy bottoms out — at a 2% error budget only 19.4% of hardest-level writes
+can be accepted, against 92.5% on clean input. Code, seeds, figures and the
+report live in
 [airmath-study](https://github.com/Ankitavasudev/airmath-study).
 
 ## Retrain the recognizer (optional)
